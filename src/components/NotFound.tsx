@@ -1,13 +1,15 @@
 import { useEffect, useRef } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import gsap from "gsap";
 import { BRAND, ROUTE_METADATA } from "../data/site";
-import { navigate, useCurrentPath } from "../router";
 
 const GRAIN = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`;
 
 export default function NotFound() {
   const root = useRef<HTMLDivElement>(null);
-  const currentPath = useCurrentPath();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const currentPath = location.pathname;
 
   const meta = ROUTE_METADATA[currentPath] || {
     title: "Seção em Catalogação",
@@ -44,7 +46,7 @@ export default function NotFound() {
 
   const handleBack = () => {
     if (window.history.length > 1) {
-      window.history.back();
+      navigate(-1);
     } else {
       navigate("/");
     }
@@ -113,13 +115,13 @@ export default function NotFound() {
 
             {/* Ações / Botões */}
             <div className="js-404-hero mt-10 flex flex-wrap items-center gap-4 pt-2">
-              <a
-                href="/"
+              <Link
+                to="/"
                 className="group inline-flex items-center gap-2 rounded-full bg-[#8EB69B] px-6 py-3.5 font-mono text-[11px] font-semibold uppercase leading-none tracking-wide text-[#051F20] transition duration-200 hover:bg-[#DAF1DE] hover:scale-[1.02]"
               >
                 <span className="transition-transform duration-200 group-hover:-translate-x-1">←</span>
                 Voltar ao Catálogo Principal
-              </a>
+              </Link>
 
               <button
                 type="button"
@@ -220,12 +222,12 @@ export default function NotFound() {
                 Conheça a Sequóia-Gigante, o Carvalho-Alvarinho, o Baobá Grandidier e outras árvores milenares já registradas.
               </p>
             </div>
-            <a
-              href="/"
+            <Link
+              to="/"
               className="inline-flex shrink-0 items-center justify-center rounded-full border border-[#8EB69B]/40 bg-[#051F20] px-5 py-3 font-mono text-[11px] uppercase tracking-wide text-[#DAF1DE] transition hover:border-[#8EB69B] hover:bg-[#163832]"
             >
               Abrir Carrossel →
-            </a>
+            </Link>
           </div>
         </div>
 

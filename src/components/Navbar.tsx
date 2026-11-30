@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import gsap from "gsap";
 import { BRAND, NAV_LINKS, SOCIALS } from "../data/site";
-import { navigate } from "../router";
 
 const pill =
   "flex items-center gap-1.5 rounded-full bg-[#051F20]/50 border border-[#8EB69B]/30 px-3 py-[7px] font-mono text-[11px] uppercase leading-none tracking-wide text-[#DAF1DE] backdrop-blur-md transition hover:bg-[#163832]/80 hover:border-[#8EB69B]/60";
@@ -12,6 +12,7 @@ const inline =
 const pad = (n: number) => String(n).padStart(2, "0");
 
 export default function Navbar() {
+  const navigate = useNavigate();
   const [open, setOpen] = useState(false);
   const overlay = useRef<HTMLDivElement>(null);
   const tl = useRef<gsap.core.Timeline | null>(null);
@@ -68,10 +69,10 @@ export default function Navbar() {
   }, []);
 
   const handleBack = () => {
-    if (window.location.pathname !== "/" && window.history.length <= 1) {
-      navigate("/");
+    if (window.history.length > 1) {
+      navigate(-1);
     } else {
-      window.history.back();
+      navigate("/");
     }
   };
 
@@ -85,31 +86,31 @@ export default function Navbar() {
           </button>
           <nav className="hidden items-center gap-7 xl:flex" aria-label="Primary">
             {left.map((l) => (
-              <a key={l.label} href={l.href} className={inline}>
+              <Link key={l.label} to={l.href} className={inline}>
                 {l.label}
                 <span className="absolute -bottom-1 left-0 h-px w-0 bg-[#8EB69B] transition-all duration-300 group-hover:w-full" />
-              </a>
+              </Link>
             ))}
           </nav>
         </div>
 
         {/* logo */}
-        <a
-          href="/"
+        <Link
+          to="/"
           aria-label={BRAND.name}
           className="font-logo text-[20px] uppercase leading-none tracking-tight text-[#DAF1DE] transition-opacity hover:opacity-90"
         >
           {BRAND.name}
-        </a>
+        </Link>
 
         {/* direita */}
         <div className="flex items-center gap-8 xl:justify-end">
           <nav className="hidden items-center gap-7 xl:flex" aria-label="Secondary">
             {right.map((l) => (
-              <a key={l.label} href={l.href} className={inline}>
+              <Link key={l.label} to={l.href} className={inline}>
                 {l.label}
                 <span className="absolute -bottom-1 left-0 h-px w-0 bg-[#8EB69B] transition-all duration-300 group-hover:w-full" />
-              </a>
+              </Link>
             ))}
           </nav>
           <button
@@ -137,8 +138,8 @@ export default function Navbar() {
             <ul className="flex flex-col">
               {NAV_LINKS.map((l, i) => (
                 <li key={l.label} className="overflow-hidden border-b border-[#8EB69B]/20">
-                  <a
-                    href={l.href}
+                  <Link
+                    to={l.href}
                     onClick={() => setOpen(false)}
                     className="js-menu-link group flex items-baseline gap-4 py-2 md:py-3"
                   >
@@ -146,7 +147,7 @@ export default function Navbar() {
                     <span className="font-display text-[44px] font-medium leading-[0.95] tracking-[-0.045em] text-[#DAF1DE] transition-transform duration-300 group-hover:translate-x-3 group-hover:text-[#8EB69B] sm:text-[64px] lg:text-[84px]">
                       {l.label}
                     </span>
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

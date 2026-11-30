@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
+import { Link } from "react-router-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { BRAND, FOOTER_COLUMNS, SOCIALS } from "../data/site";
@@ -134,9 +135,9 @@ export default function Footer() {
               <ul>
                 {col.links.map((l) => (
                   <li key={l.label}>
-                    <a href={l.href} className={`${item} underline-offset-4 transition hover:text-[#8EB69B] hover:underline`}>
+                    <Link to={l.href} className={`${item} underline-offset-4 transition hover:text-[#8EB69B] hover:underline`}>
                       {l.label}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>
