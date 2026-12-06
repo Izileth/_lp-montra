@@ -31,13 +31,19 @@
 
 @layer base {
   html {
+    color-scheme: dark;
     scroll-behavior: smooth;
+    scrollbar-gutter: stable;
+    overflow-x: clip;
+    overscroll-behavior-x: none;
     background-color: #051F20;
   }
 
   body {
     margin: 0;
     min-height: 100%;
+    overflow-x: clip;
+    overscroll-behavior-x: none;
     background-color: #051F20;
     color: #DAF1DE;
     font-family: var(--font-display);
@@ -45,6 +51,51 @@
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
     -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Scrollbar personalizada (WebKit/Blink) alinhada à paleta botânica */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-tree-950);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--color-tree-700);
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-tree-300);
+  }
+
+  ::-webkit-scrollbar-thumb:active {
+    background-color: var(--color-tree-100);
+  }
+
+  ::-webkit-scrollbar-corner {
+    background: var(--color-tree-950);
+  }
+
+  ::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  /* Fallback padrão apenas para navegadores sem ::-webkit-scrollbar (ex.: Firefox),
+     evitando que Chrome/Edge 121+ sobrescrevam o estilo acima */
+  @supports not selector(::-webkit-scrollbar) {
+    html,
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--color-tree-700) var(--color-tree-950);
+    }
   }
 
   ::selection {

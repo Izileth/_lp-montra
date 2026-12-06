@@ -4,9 +4,11 @@ import { CustomEase } from "gsap/CustomEase";
 import { Draggable } from "gsap/Draggable";
 import { InertiaPlugin } from "gsap/InertiaPlugin";
 import { Observer } from "gsap/Observer";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 
-gsap.registerPlugin(useGSAP, CustomEase, Draggable, InertiaPlugin, Observer, SplitText);
+gsap.registerPlugin(useGSAP, CustomEase, Draggable, InertiaPlugin, Observer, ScrollTrigger, SplitText);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 /** Curvas do projeto: todas as transições usam só estas. */
 export const EASE = {
@@ -17,4 +19,4 @@ export const EASE = {
   out: CustomEase.create("mOut", "0.19, 1, 0.22, 1"),        // entradas
 };
 
-export { gsap, Draggable, InertiaPlugin, Observer, SplitText };
+export { gsap, Draggable, InertiaPlugin, Observer, ScrollTrigger, SplitText };

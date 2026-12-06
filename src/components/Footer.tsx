@@ -1,10 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { gsap } from "../motion/gsap";
 import { BRAND, FOOTER_COLUMNS, SOCIALS } from "../data/site";
-
-gsap.registerPlugin(ScrollTrigger);
 
 function useLocalTime(timeZone: string) {
   const [time, setTime] = useState(() =>
